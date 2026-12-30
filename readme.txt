@@ -2,9 +2,9 @@
 Contributors: PerS
 Tags: ai, azure, foundry, ai-provider, connector
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.2.7
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,14 @@ The plugin uses `2025-04-01-preview` for the Azure OpenAI surface. This is hardc
 1. Azure AI Foundry Connector in the WordPress admin Connectors page, showing detected deployments and capabilities.
 
 == Changelog ==
+
+= 1.3.0 =
+* Connect & Detect gets the list of deployments from Azure, so it also finds newer models, embeddings and deployments with their own names. It shows which ones it leaves out.
+* All text and image deployments are available in WordPress. Choose the default text and image model on the Connectors page.
+* A deployment can be saved as `name=model`, e.g. `pictures=gpt-image-2.6-flare`, also in `AZURE_AI_FOUNDRY_MODEL`.
+* Fixed: prompts with temperature, top_p or a token limit work with models that reason before they answer, such as GPT-5 and GPT-6.
+* Fixed: embeddings use a real deployment, not a made-up name.
+* Tested up to WordPress 7.2.
 
 = 1.2.7 =
 * Fixed: images can be made in landscape, portrait or square, or with an aspect ratio. Before, such prompts failed with "No models found". Works for deployments whose name starts with `gpt-image` or `dall-e-3`; `dall-e-2` supports only square.
