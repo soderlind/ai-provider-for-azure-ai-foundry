@@ -105,7 +105,15 @@ $result = wp_ai_client_prompt( 'A cyberpunk city at sunset' )->generate_image_re
 $file = $result->getFile();
 echo $file->getMimeType(); // image/png
 $data = $file->getDataUri(); // data:image/png;base64,...
+
+// Landscape, portrait or square
+use WordPress\AiClient\Files\Enums\MediaOrientationEnum;
+$wide = wp_ai_client_prompt( 'A cyberpunk city at sunset' )
+	->as_output_media_orientation( MediaOrientationEnum::landscape() )
+	->generate_image();
 ```
+
+The shape is supported for deployments whose name starts with `gpt-image` or `dall-e-3`. `dall-e-2` makes only square images. With other names, leave the shape out.
 
 ### Text-to-Speech
 
