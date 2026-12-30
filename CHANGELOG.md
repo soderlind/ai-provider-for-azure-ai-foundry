@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.7] - 2026-12-30
+
 ### Fixed
 
 - Images can be made in landscape, portrait or square, or with an aspect ratio. Before, a prompt with `as_output_media_orientation()` or `as_output_media_aspect_ratio()` failed with "No models found". Works for deployments whose name starts with `gpt-image` or `dall-e-3`; `dall-e-2` supports only square.
