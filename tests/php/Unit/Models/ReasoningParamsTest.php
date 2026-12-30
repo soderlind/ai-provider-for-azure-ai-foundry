@@ -41,12 +41,22 @@ class ReasoningParamsTest extends TestCase {
 		$this->assertSame( [ 'none', 0.2 ], [ $params['reasoning_effort'], $params['temperature'] ] );
 	}
 
+	public function test_logit_bias_and_stop_are_left_out_where_azure_rejects_them(): void {
+		$bias = [ 'logit_bias' => [ '50256' => -100 ] ];
+
+		$this->assertArrayNotHasKey( 'logit_bias', $this->params( 'chat', $bias ) );
+		$this->assertArrayHasKey( 'logit_bias', $this->params( 'gpt-4.1', $bias ) );
+		$this->assertArrayNotHasKey( 'stop', $this->params( 'thinker' ) );
+		$this->assertSame( [ 'END' ], $this->params( 'chat' )['stop'] );
+	}
+
 	/** @return array<string, mixed> */
 	private function params( string $deployment, array $custom = [] ): array {
-		Functions\when( 'get_option' )->alias( static fn( string $name, mixed $default = false ): mixed => str_ends_with( $name, '_model_name' ) ? 'gpt-4.1, chat=gpt-6.1-terra' : $default );
+		Functions\when( 'get_option' )->alias( static fn( string $name, mixed $default = false ): mixed => str_ends_with( $name, '_model_name' ) ? 'gpt-4.1, chat=gpt-6.1-terra, thinker=o4-mini' : $default );
 		$config = new ModelConfig();
 		$config->setMaxTokens( 100 );
 		$config->setTemperature( 0.2 );
+		$config->setStopSequences( [ 'END' ] );
 		$config->setCustomOptions( $custom );
 		$model = new AzureAiFoundryTextGenerationModel(
 			new ModelMetadata( $deployment, $deployment, [ CapabilityEnum::textGeneration() ], [] ),

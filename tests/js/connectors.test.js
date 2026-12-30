@@ -242,5 +242,10 @@ describe( 'Azure AI Foundry Connector', () => {
 			data: { connectors_ai_azure_ai_foundry_model_name: 'chat=gpt-6.1-terra, gpt-4.1, gpt-image-2.6-flare' },
 		} );
 		expect( container.querySelector( 'select' ).value ).toBe( 'chat' );
+
+		Object.assign( found, { model_name: '', capabilities: [], deployments: [] } );
+		await click( 'Refresh' );
+		expect( container.textContent ).toContain( 'no usable deployments found. Not used' );
+		expect( container.textContent ).not.toContain( 'gpt-4.1' );
 	} );
 } );

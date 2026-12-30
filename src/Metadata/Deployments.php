@@ -73,8 +73,8 @@ final class Deployments {
 			(bool) preg_match( '/^(gpt-image|dall-e)/', $model )      => 'image',
 			str_starts_with( $model, 'text-embedding' )               => 'embedding',
 			(bool) preg_match( '/^tts|-tts$/', $model )               => 'tts',
-			// Video, audio and transcription, and models that need the Responses API.
-			(bool) preg_match( '/^(sora|whisper|codex|gpt-audio|gpt-live)|realtime|transcribe|-codex|-pro$|deep-research/', $model ) => null,
+			// Video, audio and transcription, and models that only answer on the Responses or Completions API.
+			(bool) preg_match( '/^(sora|whisper|codex|gpt-audio|gpt-live|computer-use|davinci|babbage)|realtime|transcribe|-codex|-pro$|-instruct$|deep-research/', $model ) => null,
 			default                                                   => 'text',
 		};
 	}

@@ -64,7 +64,8 @@ class AzureAiFoundryTextGenerationModel extends AbstractOpenAiCompatibleTextGene
 	 */
 	protected function prepareGenerateTextParams( array $prompt ): array {
 		$params = parent::prepareGenerateTextParams( $prompt );
-		if ( ! Deployments::reasons( Deployments::model_of( $this->metadata()->getId() ) ) ) {
+		$model  = Deployments::model_of( $this->metadata()->getId() );
+		if ( ! Deployments::reasons( $model ) ) {
 			return $params;
 		}
 		if ( isset( $params['max_tokens'] ) ) {
@@ -72,7 +73,10 @@ class AzureAiFoundryTextGenerationModel extends AbstractOpenAiCompatibleTextGene
 			unset( $params['max_tokens'] );
 		}
 		if ( 'none' !== ( $params['reasoning_effort'] ?? null ) ) {
-			unset( $params['temperature'], $params['top_p'], $params['presence_penalty'], $params['frequency_penalty'], $params['logprobs'], $params['top_logprobs'] );
+			unset( $params['temperature'], $params['top_p'], $params['presence_penalty'], $params['frequency_penalty'], $params['logprobs'], $params['top_logprobs'], $params['logit_bias'] );
+		}
+		if ( preg_match( '/^(o3|o4-mini)/i', $model ) ) {
+			unset( $params['stop'] );
 		}
 		return $params;
 	}

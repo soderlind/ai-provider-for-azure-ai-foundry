@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T16:21:05+00:00\n"
+"POT-Creation-Date: 2026-12-30T16:32:56+00:00\n"
 "Project-Id-Version: AI Provider for Azure AI Foundry 1.2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-provider-for-azure-ai-foundry\n"
 "X-Domain: ai-provider-for-azure-ai-foundry\n"
@@ -53,7 +53,7 @@ msgstr ""
 
 #: src/Provider/AzureAiFoundryProvider.php:140
 #: build/connectors.js:1
-#: src/js/connectors.js:496
+#: src/js/connectors.js:492
 msgid "Azure AI Foundry"
 msgstr ""
 
@@ -75,7 +75,7 @@ msgstr ""
 
 #: src/Settings/ConnectorSettings.php:60
 #: build/connectors.js:1
-#: src/js/connectors.js:358
+#: src/js/connectors.js:354
 msgid "Endpoint URL"
 msgstr ""
 
@@ -93,7 +93,7 @@ msgstr ""
 
 #: src/Settings/ConnectorSettings.php:88
 #: build/connectors.js:1
-#: src/js/connectors.js:444
+#: src/js/connectors.js:440
 msgid "Capabilities"
 msgstr ""
 
@@ -127,7 +127,7 @@ msgid "Text-to-Speech"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:497
+#: src/js/connectors.js:493
 msgid "Connect to Azure AI Foundry Model Inference API for text generation, image generation, embeddings, text-to-speech, and more."
 msgstr ""
 
@@ -138,106 +138,106 @@ msgstr ""
 
 #. translators: %d: number of deployments.
 #: build/connectors.js:1
-#: src/js/connectors.js:224
+#: src/js/connectors.js:220
 #, js-format
 msgid "Connected. Deployments found: %d."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:225
+#: src/js/connectors.js:221
 msgid "Connected but no usable deployments found."
 msgstr ""
 
 #. translators: %s: names of deployments.
 #: build/connectors.js:1
-#: src/js/connectors.js:227
+#: src/js/connectors.js:223
 #, js-format
 msgid "Not used, because the model is retired or not supported: %s."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:239
+#: src/js/connectors.js:235
 msgid "Could not save the default model."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:309
+#: src/js/connectors.js:305
 msgid "Default text model"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:310
+#: src/js/connectors.js:306
 msgid "Default image model"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:329
-#: src/js/connectors.js:331
+#: src/js/connectors.js:325
+#: src/js/connectors.js:327
 msgid "API Key"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:352
+#: src/js/connectors.js:348
 msgid "Remove and replace"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:363
+#: src/js/connectors.js:359
 msgid "Your Azure AI resource URL. Deployments and capabilities are auto-detected."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:364
+#: src/js/connectors.js:360
 msgid "URL must be an Azure endpoint (*.services.ai.azure.com, *.openai.azure.com, or *.cognitiveservices.azure.com)."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:259
+#: src/js/connectors.js:255
 msgid "Detection failed. Check endpoint and API key."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:383
+#: src/js/connectors.js:379
 msgid "Save & Re-detect"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:384
+#: src/js/connectors.js:380
 msgid "Connect & Detect"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:408
+#: src/js/connectors.js:404
 msgid "Detected Configuration"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:275
+#: src/js/connectors.js:271
 msgid "Detection failed."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:416
+#: src/js/connectors.js:412
 msgid "Refresh"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:424
+#: src/js/connectors.js:420
 msgid "Deployments"
 msgstr ""
 
-#: src/js/connectors.js:294
+#: src/js/connectors.js:290
 msgid "Edit"
 msgstr ""
 
-#: src/js/connectors.js:295
+#: src/js/connectors.js:291
 msgid "Set Up"
 msgstr ""
 
-#: src/js/connectors.js:339
+#: src/js/connectors.js:335
 msgid "Your API key is stored securely. You can replace it if needed."
 msgstr ""
 
-#: src/js/connectors.js:340
+#: src/js/connectors.js:336
 msgid "Get your API key from Azure AI Foundry."
 msgstr ""

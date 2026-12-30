@@ -101,15 +101,19 @@ class DetectCapabilitiesController {
 			);
 		}
 
-		// Save detected results directly to the database.
-		if ( ! empty( $result[ 'model_name' ] ) ) {
-			update_option( ConnectorSettings::OPTION_MODEL_NAME, $result[ 'model_name' ] );
+		// Save detected results directly to the database. Azure's own list is
+		// complete, so when it has nothing usable, the saved models are obsolete.
+		$deployments          = Deployments::order( Deployments::parse( $result['model_name'] ), Deployments::configured() );
+		$result['model_name'] = Deployments::format( $deployments );
+		$is_complete          = 'deployments' === $result['source'];
+		if ( $is_complete || '' !== $result['model_name'] ) {
+			update_option( ConnectorSettings::OPTION_MODEL_NAME, $result['model_name'] );
 		}
-		if ( ! empty( $result[ 'capabilities' ] ) ) {
-			update_option( ConnectorSettings::OPTION_CAPABILITIES, $result[ 'capabilities' ] );
+		if ( $is_complete || $result['capabilities'] ) {
+			update_option( ConnectorSettings::OPTION_CAPABILITIES, $result['capabilities'] );
 		}
 
-		$result['deployments'] = Deployments::describe( Deployments::parse( $result['model_name'] ?? '' ) );
+		$result['deployments'] = Deployments::describe( $deployments );
 		return new WP_REST_Response( $result, 200 );
 	}
 
@@ -120,12 +124,13 @@ class DetectCapabilitiesController {
 	 */
 	private static function list_deployments( string $endpoint, string $api_key ): ?array {
 		$found = Deployments::fetch( $endpoint, $api_key );
-		if ( empty( $found['usable'] ) ) {
+		if ( null === $found ) {
 			return null;
 		}
 
 		$types        = array_unique( array_map( [ Deployments::class, 'type_of' ], $found['usable'] ) );
 		$capabilities = array_merge(
+			[],
 			...array_values(
 				array_intersect_key(
 					[
@@ -140,7 +145,7 @@ class DetectCapabilitiesController {
 		);
 
 		return [
-			'model_name'   => Deployments::format( Deployments::order( $found['usable'], Deployments::configured() ) ),
+			'model_name'   => Deployments::format( $found['usable'] ),
 			'capabilities' => $capabilities,
 			'source'       => 'deployments',
 			'skipped'      => $found['skipped'],

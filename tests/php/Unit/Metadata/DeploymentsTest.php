@@ -34,6 +34,8 @@ class DeploymentsTest extends TestCase {
 	#[TestWith( [ 'gpt-audio-1.5', null ] )]
 	#[TestWith( [ 'gpt-4o-transcribe-diarize', null ] )]
 	#[TestWith( [ 'sora', null ] )]
+	#[TestWith( [ 'gpt-35-turbo-instruct', null ] )]
+	#[TestWith( [ 'computer-use-preview', null ] )]
 	public function test_type_of_model( string $model, ?string $type ): void {
 		$this->assertSame( $type, Deployments::type_of( $model ) );
 	}

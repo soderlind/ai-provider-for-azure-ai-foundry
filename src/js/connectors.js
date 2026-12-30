@@ -146,12 +146,8 @@ function useAzureSettings() {
 		} );
 
 		// Update local state from the saved values.
-		if ( result.model_name ) {
-			setModelName( result.model_name );
-		}
-		if ( result.capabilities?.length ) {
-			setCapabilities( result.capabilities );
-		}
+		setModelName( result.model_name || '' );
+		setCapabilities( result.capabilities || [] );
 		setDeployments( result.deployments || [] );
 
 		return result;
