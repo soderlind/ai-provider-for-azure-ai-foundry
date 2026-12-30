@@ -102,6 +102,8 @@ The plugin uses `2025-04-01-preview` for the Azure OpenAI surface. This is hardc
 
 = 1.2.7 =
 * Fixed: images can be made in landscape, portrait or square, or with an aspect ratio. Before, such prompts failed with "No models found". Works for deployments whose name starts with `gpt-image` or `dall-e-3`; `dall-e-2` supports only square.
+* Fixed: prompts with a JSON schema work. Before, Azure rejected them because the schema had no name.
+* Fixed: Connect & Detect leaves out image and speech models that Azure has retired.
 
 = 1.2.6 =
 * Fixed: the WordPress.org package was missing `build/connectors.js`, so the connector settings screen could not load.
