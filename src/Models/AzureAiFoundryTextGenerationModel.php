@@ -49,4 +49,28 @@ class AzureAiFoundryTextGenerationModel extends AbstractOpenAiCompatibleTextGene
 			$this->getRequestOptions()
 		);
 	}
+
+	/**
+	 * Wrap the output schema the way Azure requires.
+	 *
+	 * The parent sends the bare schema, which Azure rejects because the name is
+	 * missing. A schema that is already wrapped is sent as it is.
+	 *
+	 * @param array<string, mixed>|null $outputSchema The output schema.
+	 * @return array<string, mixed> The response_format parameter.
+	 */
+	protected function prepareResponseFormatParam( ?array $outputSchema ): array {
+		if ( null === $outputSchema || isset( $outputSchema['name'], $outputSchema['schema'] ) ) {
+			return parent::prepareResponseFormatParam( $outputSchema );
+		}
+
+		return [
+			'type'        => 'json_schema',
+			'json_schema' => [
+				'name'   => 'response_schema',
+				'schema' => $outputSchema,
+				'strict' => true,
+			],
+		];
+	}
 }

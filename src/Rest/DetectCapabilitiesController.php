@@ -333,6 +333,7 @@ class DetectCapabilitiesController {
 	 *
 	 * Azure OpenAI returns different errors depending on whether the deployment exists:
 	 *  - 404 DeploymentNotFound → not deployed
+	 *  - 410 → deployed, but Azure has retired the model
 	 *  - 200, 400, 405, 429, etc. → deployed (exists, may reject the request body)
 	 *
 	 * We POST a minimal chat body. Even non-chat deployments (image, TTS) return
@@ -341,7 +342,7 @@ class DetectCapabilitiesController {
 	 * @param string $resource_root Base URL (scheme + host).
 	 * @param string $api_key       API key.
 	 * @param string $deployment    Deployment name to check.
-	 * @return bool True if the deployment exists.
+	 * @return bool True if the deployment exists and its model isn't retired.
 	 */
 	private static function probe_deployment_exists( string $resource_root, string $api_key, string $deployment ): bool {
 		$api_version = AzureAiFoundryProvider::OPENAI_API_VERSION_DEFAULT;
@@ -367,8 +368,8 @@ class DetectCapabilitiesController {
 
 		$code = wp_remote_retrieve_response_code( $response );
 
-		// 404 means DeploymentNotFound — definitely not deployed.
-		if ( 404 === $code ) {
+		// Not deployed, or deployed with a retired model that rejects every request.
+		if ( 404 === $code || 410 === $code ) {
 			return false;
 		}
 
