@@ -8,6 +8,7 @@
 
 namespace AzureAiFoundry\Rest;
 
+use AzureAiFoundry\Metadata\Deployments;
 use AzureAiFoundry\Settings\ConnectorSettings;
 use AzureAiFoundry\Provider\AzureAiFoundryProvider;
 use WP_Error;
@@ -81,10 +82,13 @@ class DetectCapabilitiesController {
 		$parsed        = wp_parse_url( $endpoint );
 		$resource_root = ( $parsed[ 'scheme' ] ?? 'https' ) . '://' . ( $parsed[ 'host' ] ?? '' );
 
-		// 1. Try AI Foundry Model Inference /models/info (single-model endpoints).
-		$result = self::probe_ai_foundry( $resource_root . '/models', $api_key, $api_version );
+		// 1. Ask Azure for the list of deployments.
+		$result = self::list_deployments( $endpoint, $api_key );
 
-		// 2. Fall back to OpenAI-compatible models list at the resource root.
+		// 2. Try AI Foundry Model Inference /models/info (single-model endpoints).
+		$result ??= self::probe_ai_foundry( $resource_root . '/models', $api_key, $api_version );
+
+		// 3. Fall back to trying known names against the OpenAI-compatible models list.
 		if ( null === $result ) {
 			$result = self::probe_openai_models( $resource_root, $api_key );
 		}
@@ -105,7 +109,42 @@ class DetectCapabilitiesController {
 			update_option( ConnectorSettings::OPTION_CAPABILITIES, $result[ 'capabilities' ] );
 		}
 
+		$result['deployments'] = Deployments::describe( Deployments::parse( $result['model_name'] ?? '' ) );
 		return new WP_REST_Response( $result, 200 );
+	}
+
+	/**
+	 * Get the usable deployments from Azure's own list.
+	 *
+	 * @return array{model_name: string, capabilities: list<string>, source: string, skipped: list<string>}|null
+	 */
+	private static function list_deployments( string $endpoint, string $api_key ): ?array {
+		$found = Deployments::fetch( $endpoint, $api_key );
+		if ( empty( $found['usable'] ) ) {
+			return null;
+		}
+
+		$types        = array_unique( array_map( [ Deployments::class, 'type_of' ], $found['usable'] ) );
+		$capabilities = array_merge(
+			...array_values(
+				array_intersect_key(
+					[
+						'text'      => [ 'text_generation', 'chat_history' ],
+						'image'     => [ 'image_generation' ],
+						'embedding' => [ 'embedding_generation' ],
+						'tts'       => [ 'text_to_speech_conversion' ],
+					],
+					array_flip( $types )
+				)
+			)
+		);
+
+		return [
+			'model_name'   => Deployments::format( Deployments::order( $found['usable'], Deployments::configured() ) ),
+			'capabilities' => $capabilities,
+			'source'       => 'deployments',
+			'skipped'      => $found['skipped'],
+		];
 	}
 
 	/**

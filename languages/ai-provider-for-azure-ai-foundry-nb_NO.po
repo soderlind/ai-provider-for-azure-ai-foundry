@@ -1,74 +1,67 @@
-# Norwegian Bokmål translation for Azure AI Foundry Connector
-# Copyright (C) 2026 Per Søderlind
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nb_NO\n"
+"Language-Team: Norwegian Bokmål\n"
+"Last-Translator: Per Søderlind <per@soderlind.no>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-30T16:21:06+00:00\n"
+"POT-Creation-Date: 2026-04-05T13:39:21+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Azure AI Foundry Connector 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/azure-ai-foundry\n"
-"Last-Translator: Per Søderlind <per@soderlind.no>\n"
-"Language-Team: Norwegian Bokmål\n"
-"Language: nb_NO\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-05T13:39:21+00:00\n"
-"PO-Revision-Date: 2026-04-05 15:00+0200\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ai-provider-for-azure-ai-foundry\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: ai-provider-for-azure-ai-foundry.php
-msgid "Azure AI Foundry Connector"
-msgstr "Azure AI Foundry-kobling"
+#: ai-provider-for-azure-ai-foundry.php:3
+msgid "AI Provider for Azure AI Foundry"
+msgstr ""
 
 #. Plugin URI of the plugin
-#: ai-provider-for-azure-ai-foundry.php
+#: ai-provider-for-azure-ai-foundry.php:4
 msgid "https://github.com/soderlind/azure-ai-foundry"
 msgstr "https://github.com/soderlind/azure-ai-foundry"
 
 #. Description of the plugin
-#: ai-provider-for-azure-ai-foundry.php
+#: ai-provider-for-azure-ai-foundry.php:5
 msgid "Connect WordPress to Azure AI Foundry Model Inference API for text generation, embeddings, and more."
 msgstr "Koble WordPress til Azure AI Foundry Model Inference API for tekstgenerering, innbygging og mer."
 
 #. Author of the plugin
-#: ai-provider-for-azure-ai-foundry.php
+#: ai-provider-for-azure-ai-foundry.php:9
 msgid "Per Søderlind"
 msgstr "Per Søderlind"
 
 #. Author URI of the plugin
-#: ai-provider-for-azure-ai-foundry.php
+#: ai-provider-for-azure-ai-foundry.php:10
 msgid "https://soderlind.no/"
 msgstr "https://soderlind.no/"
 
-#: ai-provider-for-azure-ai-foundry.php:65
+#: ai-provider-for-azure-ai-foundry.php:60
 msgid "Azure AI Foundry Connector: A conflicting AI client library was detected. Please deactivate the \"AI Experiments\" plugin — its outdated library overrides the version built into WordPress 7.0."
 msgstr "Azure AI Foundry-kobling: Et konflikterende AI-klientbibliotek ble oppdaget. Deaktiver utvidelsen «AI Experiments» — det utdaterte biblioteket overstyrer versjonen som er innebygd i WordPress 7.0."
 
-#: ai-provider-for-azure-ai-foundry.php:206
+#: ai-provider-for-azure-ai-foundry.php:198
 msgid "Azure AI Foundry Status"
 msgstr "Azure AI Foundry-status"
 
-#: ai-provider-for-azure-ai-foundry.php:207
+#: ai-provider-for-azure-ai-foundry.php:199
 msgid "Internal compatibility connector for AI plugin detection."
 msgstr "Intern kompatibilitetskobling for AI-utvidelsesdeteksjon."
 
-#: src/Metadata/AzureAiFoundryModelMetadataDirectory.php:72
-msgid "Azure AI Foundry Model"
-msgstr "Azure AI Foundry-modell"
-
 #: src/Provider/AzureAiFoundryProvider.php:140
 #: build/connectors.js:1
-#: src/js/connectors.js:432
+#: src/js/connectors.js:496
 msgid "Azure AI Foundry"
 msgstr "Azure AI Foundry"
 
-#: src/Rest/DetectCapabilitiesController.php:75
+#: src/Rest/DetectCapabilitiesController.php:76
 msgid "Endpoint and API key are required."
 msgstr "Endepunkt og API-nøkkel er påkrevd."
 
-#: src/Rest/DetectCapabilitiesController.php:95
+#: src/Rest/DetectCapabilitiesController.php:99
 msgid "Could not detect capabilities from the endpoint. Verify the URL and API key."
 msgstr "Kunne ikke oppdage funksjoner fra endepunktet. Kontroller URL-en og API-nøkkelen."
 
@@ -82,7 +75,7 @@ msgstr "API-nøkkel for Azure AI Foundry Model Inference."
 
 #: src/Settings/ConnectorSettings.php:60
 #: build/connectors.js:1
-#: src/js/connectors.js:296
+#: src/js/connectors.js:358
 msgid "Endpoint URL"
 msgstr "Endepunkt-URL"
 
@@ -100,7 +93,7 @@ msgstr "Automatisk oppdagede distribusjonsnavn."
 
 #: src/Settings/ConnectorSettings.php:88
 #: build/connectors.js:1
-#: src/js/connectors.js:380
+#: src/js/connectors.js:444
 msgid "Capabilities"
 msgstr "Funksjoner"
 
@@ -134,91 +127,117 @@ msgid "Text-to-Speech"
 msgstr "Tekst-til-tale"
 
 #: build/connectors.js:1
-#: src/js/connectors.js:433
+#: src/js/connectors.js:497
 msgid "Connect to Azure AI Foundry Model Inference API for text generation, image generation, embeddings, text-to-speech, and more."
 msgstr "Koble til Azure AI Foundry Model Inference API for tekstgenerering, bildegenerering, innbygging, tekst-til-tale og mer."
 
 #: build/connectors.js:1
-#: src/js/connectors.js:93
+#: src/js/connectors.js:106
 msgid "Could not save the API key."
 msgstr "Kunne ikke lagre API-nøkkelen."
 
+#. translators: %d: number of deployments.
 #: build/connectors.js:1
-#: src/js/connectors.js:267
-#: src/js/connectors.js:269
+#: src/js/connectors.js:224
+#, js-format
+msgid "Connected. Deployments found: %d."
+msgstr "Tilkoblet. Distribusjoner funnet: %d."
+
+#: build/connectors.js:1
+#: src/js/connectors.js:225
+msgid "Connected but no usable deployments found."
+msgstr "Tilkoblet, men fant ingen distribusjoner som kan brukes."
+
+#. translators: %s: names of deployments.
+#: build/connectors.js:1
+#: src/js/connectors.js:227
+#, js-format
+msgid "Not used, because the model is retired or not supported: %s."
+msgstr "Ikke brukt, fordi modellen er avviklet eller ikke støttes: %s."
+
+#: build/connectors.js:1
+#: src/js/connectors.js:239
+msgid "Could not save the default model."
+msgstr "Kunne ikke lagre standardmodellen."
+
+#: build/connectors.js:1
+#: src/js/connectors.js:309
+msgid "Default text model"
+msgstr "Standard tekstmodell"
+
+#: build/connectors.js:1
+#: src/js/connectors.js:310
+msgid "Default image model"
+msgstr "Standard bildemodell"
+
+#: build/connectors.js:1
+#: src/js/connectors.js:329
+#: src/js/connectors.js:331
 msgid "API Key"
 msgstr "API-nøkkel"
 
 #: build/connectors.js:1
-#: src/js/connectors.js:290
+#: src/js/connectors.js:352
 msgid "Remove and replace"
 msgstr "Fjern og erstatt"
 
 #: build/connectors.js:1
-#: src/js/connectors.js:301
+#: src/js/connectors.js:363
 msgid "Your Azure AI resource URL. Deployments and capabilities are auto-detected."
 msgstr "Din Azure AI-ressurs-URL. Distribusjoner og funksjoner oppdages automatisk."
 
 #: build/connectors.js:1
-#: src/js/connectors.js:302
+#: src/js/connectors.js:364
 msgid "URL must be an Azure endpoint (*.services.ai.azure.com, *.openai.azure.com, or *.cognitiveservices.azure.com)."
 msgstr "URL-en må være et Azure-endepunkt (*.services.ai.azure.com, *.openai.azure.com eller *.cognitiveservices.azure.com)."
 
 #: build/connectors.js:1
-#: src/js/connectors.js:210
+#: src/js/connectors.js:259
 msgid "Detection failed. Check endpoint and API key."
 msgstr "Deteksjon mislyktes. Kontroller endepunkt og API-nøkkel."
 
 #: build/connectors.js:1
-#: src/js/connectors.js:321
+#: src/js/connectors.js:383
 msgid "Save & Re-detect"
 msgstr "Lagre og oppdage på nytt"
 
 #: build/connectors.js:1
-#: src/js/connectors.js:322
+#: src/js/connectors.js:384
 msgid "Connect & Detect"
 msgstr "Koble til og oppdage"
 
 #: build/connectors.js:1
-#: src/js/connectors.js:346
+#: src/js/connectors.js:408
 msgid "Detected Configuration"
 msgstr "Oppdaget konfigurasjon"
 
 #: build/connectors.js:1
-#: src/js/connectors.js:232
+#: src/js/connectors.js:275
 msgid "Detection failed."
 msgstr "Deteksjon mislyktes."
 
 #: build/connectors.js:1
-#: src/js/connectors.js:354
+#: src/js/connectors.js:416
 msgid "Refresh"
 msgstr "Oppdater"
 
 #: build/connectors.js:1
-#: src/js/connectors.js:360
+#: src/js/connectors.js:424
 msgid "Deployments"
 msgstr "Distribusjoner"
 
-#: src/js/connectors.js:205
-msgid "Connected but no capabilities detected."
-msgstr "Tilkoblet, men ingen funksjoner ble oppdaget."
-
-#: src/js/connectors.js:227
-msgid "No capabilities detected."
-msgstr "Ingen funksjoner oppdaget."
-
-#: src/js/connectors.js:251
+#: src/js/connectors.js:294
 msgid "Edit"
 msgstr "Rediger"
 
-#: src/js/connectors.js:252
+#: src/js/connectors.js:295
 msgid "Set Up"
 msgstr "Konfigurer"
 
-#: src/js/connectors.js:277
+#: src/js/connectors.js:339
 msgid "Your API key is stored securely. You can replace it if needed."
 msgstr "API-nøkkelen din er lagret sikkert. Du kan erstatte den om nødvendig."
 
-#: src/js/connectors.js:278
+#: src/js/connectors.js:340
 msgid "Get your API key from Azure AI Foundry."
 msgstr "Hent API-nøkkelen din fra Azure AI Foundry."

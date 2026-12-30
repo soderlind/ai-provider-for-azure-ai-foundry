@@ -11,7 +11,10 @@ window.wp = {
 		useCallback: React.useCallback,
 		createElement: React.createElement,
 	},
-	i18n: { __: vi.fn( ( str ) => str ) },
+	i18n: {
+		__: vi.fn( ( str ) => str ),
+		sprintf: ( str, ...values ) => str.replace( /%[ds]/g, () => values.shift() ),
+	},
 	components: {
 		Button( { children, ...props } ) {
 			return React.createElement(
@@ -24,6 +27,13 @@ window.wp = {
 					onClick: props.onClick,
 				},
 				children
+			);
+		},
+		SelectControl( { label, value, options, onChange, disabled } ) {
+			return React.createElement(
+				'select',
+				{ 'aria-label': label, value, disabled, onChange: ( e ) => onChange( e.target.value ) },
+				options.map( ( option ) => React.createElement( 'option', { key: option.value, value: option.value }, option.label ) )
 			);
 		},
 		TextControl( props ) {

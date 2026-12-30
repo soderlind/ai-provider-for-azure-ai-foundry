@@ -20,6 +20,7 @@ use WordPress\AiClient\Files\Enums\MediaOrientationEnum;
 use WordPress\AiClient\Providers\OpenAiCompatibleImplementation\AbstractOpenAiCompatibleImageGenerationModel;
 use WordPress\AiClient\Providers\Http\DTO\Request;
 use WordPress\AiClient\Providers\Http\Enums\HttpMethodEnum;
+use AzureAiFoundry\Metadata\Deployments;
 use AzureAiFoundry\Provider\AzureAiFoundryProvider;
 
 class AzureAiFoundryImageGenerationModel extends AbstractOpenAiCompatibleImageGenerationModel {
@@ -65,7 +66,7 @@ class AzureAiFoundryImageGenerationModel extends AbstractOpenAiCompatibleImageGe
 	 * @return string The size, e.g. "1536x1024".
 	 */
 	protected function prepareSizeParam( ?MediaOrientationEnum $orientation, ?string $aspectRatio ): string {
-		if ( null === $aspectRatio && null !== $orientation && str_starts_with( strtolower( $this->getDeploymentId() ), 'dall-e-3' ) ) {
+		if ( null === $aspectRatio && null !== $orientation && str_starts_with( strtolower( Deployments::model_of( $this->getDeploymentId() ) ), 'dall-e-3' ) ) {
 			$aspectRatio = match ( true ) {
 				$orientation->isLandscape() => '7:4',
 				$orientation->isPortrait()  => '4:7',

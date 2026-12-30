@@ -12,6 +12,7 @@ namespace AzureAiFoundry\Models;
 use WordPress\AiClient\Providers\OpenAiCompatibleImplementation\AbstractOpenAiCompatibleTextGenerationModel;
 use WordPress\AiClient\Providers\Http\DTO\Request;
 use WordPress\AiClient\Providers\Http\Enums\HttpMethodEnum;
+use AzureAiFoundry\Metadata\Deployments;
 use AzureAiFoundry\Provider\AzureAiFoundryProvider;
 
 class AzureAiFoundryTextGenerationModel extends AbstractOpenAiCompatibleTextGenerationModel {
@@ -48,6 +49,32 @@ class AzureAiFoundryTextGenerationModel extends AbstractOpenAiCompatibleTextGene
 			$data,
 			$this->getRequestOptions()
 		);
+	}
+
+	/**
+	 * Adjust the parameters for models that reason before they answer.
+	 *
+	 * They count reasoning in the token limit, under another name, and reject
+	 * the settings that control sampling. Those are left out, so prompts that
+	 * work with other models work here too. With the custom option
+	 * reasoning_effort set to "none" the model doesn't reason and accepts them.
+	 *
+	 * @param array $prompt The prompt messages.
+	 * @return array<string, mixed> The request parameters.
+	 */
+	protected function prepareGenerateTextParams( array $prompt ): array {
+		$params = parent::prepareGenerateTextParams( $prompt );
+		if ( ! Deployments::reasons( Deployments::model_of( $this->metadata()->getId() ) ) ) {
+			return $params;
+		}
+		if ( isset( $params['max_tokens'] ) ) {
+			$params['max_completion_tokens'] = $params['max_tokens'];
+			unset( $params['max_tokens'] );
+		}
+		if ( 'none' !== ( $params['reasoning_effort'] ?? null ) ) {
+			unset( $params['temperature'], $params['top_p'], $params['presence_penalty'], $params['frequency_penalty'], $params['logprobs'], $params['top_logprobs'] );
+		}
+		return $params;
 	}
 
 	/**

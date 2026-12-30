@@ -113,7 +113,7 @@ $wide = wp_ai_client_prompt( 'A cyberpunk city at sunset' )
 	->generate_image();
 ```
 
-The shape is supported for deployments whose name starts with `gpt-image` or `dall-e-3`. `dall-e-2` makes only square images. With other names, leave the shape out.
+The shape is supported for `gpt-image` and `dall-e-3` models. `dall-e-2` makes only square images. With other models, leave the shape out.
 
 ### Text-to-Speech
 
@@ -269,19 +269,28 @@ add_filter( 'wpai_preferred_text_models', function( array $preferred ): array {
 } );
 ```
 
-### Custom Model Metadata
+### Several Deployments
 
-Override detected models via filter:
+Every saved deployment is a model in WordPress, and the deployment name is the model ID. The first one of each type is the default. Choose another default on the Connectors page, or by order in `AZURE_AI_FOUNDRY_MODEL`:
 
 ```php
-add_filter( 'azure_ai_foundry_model_metadata', function( array $models ): array {
-    // Add a custom model
-    $models[] = [
-        'id'           => 'my-fine-tuned-model',
-        'capabilities' => [ 'text_generation', 'chat_history' ],
-    ];
-    return $models;
-} );
+define( 'AZURE_AI_FOUNDRY_MODEL', 'gpt-6.1-terra, cheap=gpt-6-luna, pictures=gpt-image-2.6-flare' );
+```
+
+Write `name=model` when the deployment has another name than its model. The plugin needs the model to know what the deployment can do.
+
+### Models That Reason
+
+GPT-5, GPT-6 and the o-series reason before they answer, and then reject `temperature`, `top_p`, penalties and `logprobs`. The plugin leaves those out for these models. To use them, turn reasoning off, if the model supports it. That can also give faster answers:
+
+```php
+use WordPress\AiClient\Providers\Models\DTO\ModelConfig;
+
+$text = wp_ai_client_prompt( 'Explain gravity in one sentence.' )
+    ->using_provider( 'azure-ai-foundry' )
+    ->using_model_config( ModelConfig::fromArray( [ 'customOptions' => [ 'reasoning_effort' => 'none' ] ] ) )
+    ->using_temperature( 0.2 )
+    ->generate_text();
 ```
 
 ---

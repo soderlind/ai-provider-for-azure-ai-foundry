@@ -14,8 +14,8 @@ import {
 // ── Classic scripts — window globals ────────────────────────────
 const apiFetch = window.wp.apiFetch;
 const { useState, useEffect, useCallback, createElement } = window.wp.element;
-const { __ } = window.wp.i18n;
-const { Button, TextControl } = window.wp.components;
+const { __, sprintf } = window.wp.i18n;
+const { Button, SelectControl, TextControl } = window.wp.components;
 
 const el = createElement;
 
@@ -40,6 +40,18 @@ const CAPABILITY_LABELS = {
 	text_to_speech_conversion: __( 'Text-to-Speech', 'ai-provider-for-azure-ai-foundry' ),
 };
 
+/** The saved deployments with their models and types, printed by PHP. */
+function savedDeployments() {
+	try {
+		return JSON.parse( document.getElementById( 'wp-script-module-data-azure-ai-foundry/connectors' ).textContent ).deployments || [];
+	} catch {
+		return [];
+	}
+}
+
+/** The setting for a list of deployments. PHP reads it in Deployments::parse(). */
+const toSetting = ( deployments ) => deployments.map( ( { name, model } ) => ( name === model ? name : `${ name }=${ model }` ) ).join( ', ' );
+
 /**
  * Check whether a URL looks like a valid Azure AI endpoint.
  */
@@ -57,6 +69,7 @@ function useAzureSettings() {
 	const [ endpoint, setEndpoint ]           = useState( '' );
 	const [ modelName, setModelName ]         = useState( '' );
 	const [ capabilities, setCapabilities ]   = useState( [] );
+	const [ deployments, setDeployments ]     = useState( savedDeployments );
 
 	const isConnected = ! isLoading && apiKey !== '';
 
@@ -105,6 +118,7 @@ function useAzureSettings() {
 		setApiKey( '' );
 		setModelName( '' );
 		setCapabilities( [] );
+		setDeployments( [] );
 	}, [] );
 
 	// Save endpoint URL.
@@ -138,9 +152,22 @@ function useAzureSettings() {
 		if ( result.capabilities?.length ) {
 			setCapabilities( result.capabilities );
 		}
+		setDeployments( result.deployments || [] );
 
 		return result;
 	}, [] );
+
+	// Make a deployment the default for its type by putting it first.
+	const setDefaultDeployment = useCallback( async ( name ) => {
+		const next = [ ...deployments.filter( ( item ) => item.name === name ), ...deployments.filter( ( item ) => item.name !== name ) ];
+		const result = await apiFetch( {
+			path: '/wp/v2/settings',
+			method: 'POST',
+			data: { [ MODEL_NAME_OPTION ]: toSetting( next ) },
+		} );
+		setModelName( result[ MODEL_NAME_OPTION ] || toSetting( next ) );
+		setDeployments( next );
+	}, [ deployments ] );
 
 	return {
 		isLoading,
@@ -150,11 +177,13 @@ function useAzureSettings() {
 		endpoint,
 		modelName,
 		capabilities,
+		deployments,
 		setEndpoint,
 		saveApiKey,
 		removeApiKey,
 		saveEndpoint,
 		detectDeployments,
+		setDefaultDeployment,
 	};
 }
 
@@ -170,11 +199,13 @@ function AzureAiFoundryConnector( { slug, name, description, logo } ) {
 		endpoint,
 		modelName,
 		capabilities,
+		deployments,
 		setEndpoint,
 		saveApiKey,
 		removeApiKey,
 		saveEndpoint,
 		detectDeployments,
+		setDefaultDeployment,
 	} = useAzureSettings();
 
 	const [ isExpanded, setIsExpanded ] = useState( false );
@@ -187,6 +218,31 @@ function AzureAiFoundryConnector( { slug, name, description, logo } ) {
 	const canUseStoredApiKey = hasSavedApiKey && ! isReplacingApiKey;
 	const canConnect = endpoint && isValidAzureEndpoint( endpoint ) && ( apiKey || canUseStoredApiKey );
 
+	const showResult = ( result ) => {
+		const count = result.model_name ? result.model_name.split( ',' ).length : 0;
+		let message = count
+			? sprintf( /* translators: %d: number of deployments. */ __( 'Connected. Deployments found: %d.', 'ai-provider-for-azure-ai-foundry' ), count )
+			: __( 'Connected but no usable deployments found.', 'ai-provider-for-azure-ai-foundry' );
+		if ( result.skipped?.length ) {
+			message += ' ' + sprintf( /* translators: %s: names of deployments. */ __( 'Not used, because the model is retired or not supported: %s.', 'ai-provider-for-azure-ai-foundry' ), result.skipped.join( ', ' ) );
+		}
+		setStatusMessage( message );
+		setStatusType( count ? 'success' : 'error' );
+	};
+
+	const handleDefault = async ( name ) => {
+		setIsDetecting( true );
+		setStatusMessage( '' );
+		try {
+			await setDefaultDeployment( name );
+		} catch ( e ) {
+			setStatusMessage( e.message || __( 'Could not save the default model.', 'ai-provider-for-azure-ai-foundry' ) );
+			setStatusType( 'error' );
+		} finally {
+			setIsDetecting( false );
+		}
+	};
+
 	const handleConnect = async () => {
 		setIsDetecting( true );
 		setStatusMessage( '' );
@@ -197,14 +253,7 @@ function AzureAiFoundryConnector( { slug, name, description, logo } ) {
 			await saveEndpoint( endpoint );
 			const result = await detectDeployments( endpoint, apiKey );
 			setIsReplacingApiKey( false );
-			const capCount = result.capabilities?.length || 0;
-			const models = result.model_name || '';
-			setStatusMessage(
-				capCount
-					? __( 'Connected — detected ' + capCount + ' capability(s) and ' + models.split( ',' ).length + ' deployment(s).', 'ai-provider-for-azure-ai-foundry' )
-					: __( 'Connected but no capabilities detected.', 'ai-provider-for-azure-ai-foundry' )
-			);
-			setStatusType( capCount ? 'success' : 'error' );
+			showResult( result );
 		} catch ( e ) {
 			setStatusMessage(
 				e.message || __( 'Detection failed. Check endpoint and API key.', 'ai-provider-for-azure-ai-foundry' )
@@ -220,13 +269,7 @@ function AzureAiFoundryConnector( { slug, name, description, logo } ) {
 		setStatusMessage( '' );
 		try {
 			const result = await detectDeployments( endpoint, apiKey );
-			const capCount = result.capabilities?.length || 0;
-			setStatusMessage(
-				capCount
-					? __( 'Refreshed — detected ' + capCount + ' capability(s).', 'ai-provider-for-azure-ai-foundry' )
-					: __( 'No capabilities detected.', 'ai-provider-for-azure-ai-foundry' )
-			);
-			setStatusType( capCount ? 'success' : 'error' );
+			showResult( result );
 		} catch ( e ) {
 			setStatusMessage(
 				e.message || __( 'Detection failed.', 'ai-provider-for-azure-ai-foundry' )
@@ -258,8 +301,27 @@ function AzureAiFoundryConnector( { slug, name, description, logo } ) {
 		'aria-expanded': isExpanded,
 	}, buttonLabel );
 
-	// Deployments list from comma-separated model names.
-	const deploymentNames = modelName ? modelName.split( ',' ).map( ( s ) => s.trim() ).filter( Boolean ) : [];
+	// Deployments list from comma-separated "name" or "name=model" entries.
+	const deploymentNames = modelName ? modelName.split( ',' ).map( ( s ) => s.trim().replace( /=(.*)$/, ' ($1)' ) ).filter( Boolean ) : [];
+
+	// A choice of default for each type that has several deployments.
+	const defaultControls = [
+		[ 'text', __( 'Default text model', 'ai-provider-for-azure-ai-foundry' ) ],
+		[ 'image', __( 'Default image model', 'ai-provider-for-azure-ai-foundry' ) ],
+	].map( ( [ type, label ] ) => {
+		const options = deployments.filter( ( item ) => item.type === type );
+		return options.length > 1 && el( 'div', { key: type, style: { marginBottom: 12 } },
+			el( SelectControl, {
+				label,
+				value: options[ 0 ].name,
+				options: options.map( ( { name: value, model } ) => ( { value, label: value === model ? value : `${ value } (${ model })` } ) ),
+				onChange: handleDefault,
+				disabled: isDetecting,
+				__next40pxDefaultSize: true,
+				__nextHasNoMarginBottom: true,
+			} )
+		);
+	} );
 
 	// Settings panel (shown when expanded).
 	const settingsPanel = isExpanded && el( 'div', null,
@@ -353,6 +415,8 @@ function AzureAiFoundryConnector( { slug, name, description, logo } ) {
 					disabled: isDetecting || ! endpoint || ! apiKey,
 				}, __( 'Refresh', 'ai-provider-for-azure-ai-foundry' ) ),
 			),
+
+			...defaultControls,
 
 			// Deployments.
 			deploymentNames.length > 0 && el( 'div', { style: { marginBottom: 10 } },
