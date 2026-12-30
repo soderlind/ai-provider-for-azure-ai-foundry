@@ -4,7 +4,7 @@ Tags: ai, azure, foundry, ai-provider, connector
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,9 @@ The plugin uses `2025-04-01-preview` for the Azure OpenAI surface. This is hardc
 1. Azure AI Foundry Connector in the WordPress admin Connectors page, showing detected deployments and capabilities.
 
 == Changelog ==
+
+= 1.2.7 =
+* Fixed: images can be made in landscape, portrait or square, or with an aspect ratio. Before, such prompts failed with "No models found". Works for deployments whose name starts with `gpt-image` or `dall-e-3`; `dall-e-2` supports only square.
 
 = 1.2.6 =
 * Fixed: the WordPress.org package was missing `build/connectors.js`, so the connector settings screen could not load.
