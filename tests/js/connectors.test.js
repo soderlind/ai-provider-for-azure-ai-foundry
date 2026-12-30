@@ -192,4 +192,60 @@ describe( 'Azure AI Foundry Connector', () => {
 			} );
 		} );
 	} );
+
+	it( 'should show what was found and save another default model', async () => {
+		const settings = {
+			connectors_ai_azure_ai_foundry_api_key: '••••••••••••abcd',
+			connectors_ai_azure_ai_foundry_endpoint: 'https://test.services.ai.azure.com',
+			connectors_ai_azure_ai_foundry_model_name: 'gpt-4.1',
+			connectors_ai_azure_ai_foundry_capabilities: [ 'text_generation' ],
+		};
+		const found = {
+			model_name: 'gpt-4.1, chat=gpt-6.1-terra, gpt-image-2.6-flare',
+			capabilities: [ 'text_generation', 'image_generation' ],
+			skipped: [ 'gpt-image-1' ],
+			deployments: [
+				{ name: 'gpt-4.1', model: 'gpt-4.1', type: 'text' },
+				{ name: 'chat', model: 'gpt-6.1-terra', type: 'text' },
+				{ name: 'gpt-image-2.6-flare', model: 'gpt-image-2.6-flare', type: 'image' },
+			],
+		};
+		window.wp.apiFetch.mockImplementation( async ( { path, data } ) => {
+			if ( path.endsWith( '/detect' ) ) {
+				return found;
+			}
+			return { ...settings, ...data };
+		} );
+
+		let container;
+		await act( async () => {
+			container = render( el( registeredConfig.render, { name: 'Azure AI Foundry', description: 'Test' } ) ).container;
+		} );
+		const click = async ( text ) => act( async () => {
+			fireEvent.click( Array.from( container.querySelectorAll( 'button' ) ).find( ( button ) => button.textContent === text ) );
+		} );
+		await click( 'Edit' );
+		await click( 'Refresh' );
+
+		expect( container.textContent ).toContain( 'Deployments found: 3.' );
+		expect( container.textContent ).toContain( 'not supported: gpt-image-1.' );
+		expect( container.textContent ).toContain( 'chat (gpt-6.1-terra)' );
+
+		const selects = container.querySelectorAll( 'select' );
+		expect( selects ).toHaveLength( 1 );
+		await act( async () => {
+			fireEvent.change( selects[ 0 ], { target: { value: 'chat' } } );
+		} );
+		expect( window.wp.apiFetch ).toHaveBeenLastCalledWith( {
+			path: '/wp/v2/settings',
+			method: 'POST',
+			data: { connectors_ai_azure_ai_foundry_model_name: 'chat=gpt-6.1-terra, gpt-4.1, gpt-image-2.6-flare' },
+		} );
+		expect( container.querySelector( 'select' ).value ).toBe( 'chat' );
+
+		Object.assign( found, { model_name: '', capabilities: [], deployments: [] } );
+		await click( 'Refresh' );
+		expect( container.textContent ).toContain( 'no usable deployments found. Not used' );
+		expect( container.textContent ).not.toContain( 'gpt-4.1' );
+	} );
 } );

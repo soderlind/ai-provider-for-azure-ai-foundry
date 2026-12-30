@@ -18,9 +18,10 @@ AI Provider for Azure AI Foundry registers an AI provider with the WordPress 7.0
 
 * **AI Client integration** — usable via `wp_ai_client_prompt()` and the Settings → Connectors page.
 * **OpenAI-compatible** — uses the Azure AI Foundry `/chat/completions` endpoint.
-* **Capability detection** — auto-detects deployed models and capabilities (text generation, chat history, image generation, embeddings, text-to-speech) by probing the Azure endpoint.
+* **Capability detection** — auto-detects deployed models and capabilities (text generation, chat history, image generation, embeddings, text-to-speech) from Azure's list of deployments.
 * **Multiple endpoint types** — supports Azure AI Services, Azure OpenAI, and Cognitive Services endpoints.
-* **Auto-detection** — discovers all deployed models via POST-based probing. No manual model name or API version configuration needed.
+* **Auto-detection** — gets all usable deployments from Azure, and shows which ones it leaves out. No manual model name or API version configuration needed.
+* **Default models** — choose the default text and image model when you have several.
 * **Custom authentication** — sends the `api-key` header required by Azure.
 * **Endpoint validation** — validates Azure endpoint URLs with inline error messages.
 * **Environment variable fallback** — every setting can be overridden via environment variables or `wp-config.php` constants.
@@ -55,7 +56,7 @@ AI Provider for Azure AI Foundry registers an AI provider with the WordPress 7.0
 1. Go to **Settings → Connectors**.
 2. Find "Azure AI Foundry" and click **Set Up**.
 3. Enter your API Key and Endpoint URL.
-4. Click **Connect & Detect** — the plugin probes your endpoint, discovers deployed models, and saves the configuration automatically.
+4. Click **Connect & Detect** — the plugin gets your deployments from Azure and saves the configuration automatically.
 
 == Frequently Asked Questions ==
 
@@ -75,7 +76,7 @@ You can find your endpoint in the Azure AI Foundry portal under your model deplo
 
 = Do I need to specify a model name? =
 
-No. The plugin auto-detects all deployed models by probing your Azure endpoint. Model names and capabilities are saved automatically when you click "Connect & Detect".
+No. The plugin gets your deployments from Azure. Retired models and models the plugin can't use are left out. Model names and capabilities are saved automatically when you click "Connect & Detect".
 
 = Can I configure settings without the admin UI? =
 
@@ -83,7 +84,7 @@ Yes. Set any of these environment variables or define them as constants in `wp-c
 
 * `AZURE_AI_FOUNDRY_API_KEY`
 * `AZURE_AI_FOUNDRY_ENDPOINT`
-* `AZURE_AI_FOUNDRY_MODEL` (comma-separated deployment names)
+* `AZURE_AI_FOUNDRY_MODEL` (comma-separated deployment names; write `name=model` if the name differs from the model)
 * `AZURE_AI_FOUNDRY_CAPABILITIES` (comma-separated, e.g. `text_generation,chat_history`)
 
 = What capabilities are supported? =

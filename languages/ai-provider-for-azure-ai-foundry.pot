@@ -2,70 +2,66 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Azure AI Foundry Connector 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/azure-ai-foundry\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-05T13:39:21+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-30T16:32:56+00:00\n"
+"Project-Id-Version: AI Provider for Azure AI Foundry 1.2.7\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-provider-for-azure-ai-foundry\n"
 "X-Domain: ai-provider-for-azure-ai-foundry\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: ai-provider-for-azure-ai-foundry.php
-msgid "Azure AI Foundry Connector"
+#: ai-provider-for-azure-ai-foundry.php:3
+msgid "AI Provider for Azure AI Foundry"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: ai-provider-for-azure-ai-foundry.php
+#: ai-provider-for-azure-ai-foundry.php:4
 msgid "https://github.com/soderlind/azure-ai-foundry"
 msgstr ""
 
 #. Description of the plugin
-#: ai-provider-for-azure-ai-foundry.php
+#: ai-provider-for-azure-ai-foundry.php:5
 msgid "Connect WordPress to Azure AI Foundry Model Inference API for text generation, embeddings, and more."
 msgstr ""
 
 #. Author of the plugin
-#: ai-provider-for-azure-ai-foundry.php
+#: ai-provider-for-azure-ai-foundry.php:9
 msgid "Per Søderlind"
 msgstr ""
 
 #. Author URI of the plugin
-#: ai-provider-for-azure-ai-foundry.php
+#: ai-provider-for-azure-ai-foundry.php:10
 msgid "https://soderlind.no/"
 msgstr ""
 
-#: ai-provider-for-azure-ai-foundry.php:65
+#: ai-provider-for-azure-ai-foundry.php:60
 msgid "Azure AI Foundry Connector: A conflicting AI client library was detected. Please deactivate the \"AI Experiments\" plugin — its outdated library overrides the version built into WordPress 7.0."
 msgstr ""
 
-#: ai-provider-for-azure-ai-foundry.php:206
+#: ai-provider-for-azure-ai-foundry.php:198
 msgid "Azure AI Foundry Status"
 msgstr ""
 
-#: ai-provider-for-azure-ai-foundry.php:207
+#: ai-provider-for-azure-ai-foundry.php:199
 msgid "Internal compatibility connector for AI plugin detection."
-msgstr ""
-
-#: src/Metadata/AzureAiFoundryModelMetadataDirectory.php:72
-msgid "Azure AI Foundry Model"
 msgstr ""
 
 #: src/Provider/AzureAiFoundryProvider.php:140
 #: build/connectors.js:1
-#: src/js/connectors.js:432
+#: src/js/connectors.js:492
 msgid "Azure AI Foundry"
 msgstr ""
 
-#: src/Rest/DetectCapabilitiesController.php:75
+#: src/Rest/DetectCapabilitiesController.php:76
 msgid "Endpoint and API key are required."
 msgstr ""
 
-#: src/Rest/DetectCapabilitiesController.php:95
+#: src/Rest/DetectCapabilitiesController.php:99
 msgid "Could not detect capabilities from the endpoint. Verify the URL and API key."
 msgstr ""
 
@@ -79,7 +75,7 @@ msgstr ""
 
 #: src/Settings/ConnectorSettings.php:60
 #: build/connectors.js:1
-#: src/js/connectors.js:296
+#: src/js/connectors.js:354
 msgid "Endpoint URL"
 msgstr ""
 
@@ -97,7 +93,7 @@ msgstr ""
 
 #: src/Settings/ConnectorSettings.php:88
 #: build/connectors.js:1
-#: src/js/connectors.js:380
+#: src/js/connectors.js:440
 msgid "Capabilities"
 msgstr ""
 
@@ -131,91 +127,117 @@ msgid "Text-to-Speech"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:433
+#: src/js/connectors.js:493
 msgid "Connect to Azure AI Foundry Model Inference API for text generation, image generation, embeddings, text-to-speech, and more."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:93
+#: src/js/connectors.js:106
 msgid "Could not save the API key."
 msgstr ""
 
+#. translators: %d: number of deployments.
 #: build/connectors.js:1
-#: src/js/connectors.js:267
-#: src/js/connectors.js:269
+#: src/js/connectors.js:220
+#, js-format
+msgid "Connected. Deployments found: %d."
+msgstr ""
+
+#: build/connectors.js:1
+#: src/js/connectors.js:221
+msgid "Connected but no usable deployments found."
+msgstr ""
+
+#. translators: %s: names of deployments.
+#: build/connectors.js:1
+#: src/js/connectors.js:223
+#, js-format
+msgid "Not used, because the model is retired or not supported: %s."
+msgstr ""
+
+#: build/connectors.js:1
+#: src/js/connectors.js:235
+msgid "Could not save the default model."
+msgstr ""
+
+#: build/connectors.js:1
+#: src/js/connectors.js:305
+msgid "Default text model"
+msgstr ""
+
+#: build/connectors.js:1
+#: src/js/connectors.js:306
+msgid "Default image model"
+msgstr ""
+
+#: build/connectors.js:1
+#: src/js/connectors.js:325
+#: src/js/connectors.js:327
 msgid "API Key"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:290
+#: src/js/connectors.js:348
 msgid "Remove and replace"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:301
+#: src/js/connectors.js:359
 msgid "Your Azure AI resource URL. Deployments and capabilities are auto-detected."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:302
+#: src/js/connectors.js:360
 msgid "URL must be an Azure endpoint (*.services.ai.azure.com, *.openai.azure.com, or *.cognitiveservices.azure.com)."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:210
+#: src/js/connectors.js:255
 msgid "Detection failed. Check endpoint and API key."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:321
+#: src/js/connectors.js:379
 msgid "Save & Re-detect"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:322
+#: src/js/connectors.js:380
 msgid "Connect & Detect"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:346
+#: src/js/connectors.js:404
 msgid "Detected Configuration"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:232
+#: src/js/connectors.js:271
 msgid "Detection failed."
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:354
+#: src/js/connectors.js:412
 msgid "Refresh"
 msgstr ""
 
 #: build/connectors.js:1
-#: src/js/connectors.js:360
+#: src/js/connectors.js:420
 msgid "Deployments"
 msgstr ""
 
-#: src/js/connectors.js:205
-msgid "Connected but no capabilities detected."
-msgstr ""
-
-#: src/js/connectors.js:227
-msgid "No capabilities detected."
-msgstr ""
-
-#: src/js/connectors.js:251
+#: src/js/connectors.js:290
 msgid "Edit"
 msgstr ""
 
-#: src/js/connectors.js:252
+#: src/js/connectors.js:291
 msgid "Set Up"
 msgstr ""
 
-#: src/js/connectors.js:277
+#: src/js/connectors.js:335
 msgid "Your API key is stored securely. You can replace it if needed."
 msgstr ""
 
-#: src/js/connectors.js:278
+#: src/js/connectors.js:336
 msgid "Get your API key from Azure AI Foundry."
 msgstr ""

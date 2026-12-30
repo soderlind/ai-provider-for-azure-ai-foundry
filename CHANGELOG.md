@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Connect & Detect** gets the list of deployments from Azure, so it also finds newer models, embeddings and deployments with their own names. Before, it tried a few known names. It also shows which deployments it leaves out: retired models and models the plugin can't use.
+- All text and image deployments are available in WordPress. Before, only the first of each type was. Choose the default text and image model on the Connectors page.
+- A deployment can be saved as `name=model`, e.g. `pictures=gpt-image-2.6-flare`, also in `AZURE_AI_FOUNDRY_MODEL`.
+
+### Fixed
+
+- Prompts with `temperature`, `top_p` or a token limit work with models that reason before they answer, such as GPT-5 and GPT-6. Azure rejected them.
+- Embeddings use a real deployment. Before, the plugin could make up a name that didn't exist.
+
 ## [1.2.7] - 2026-12-30
 
 ### Fixed

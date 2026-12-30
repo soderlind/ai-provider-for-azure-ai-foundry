@@ -142,6 +142,15 @@ function register_connector_module(): void {
 add_action( 'init', __NAMESPACE__ . '\\register_connector_module' );
 
 /**
+ * Give the settings page the saved deployments with their types.
+ */
+function connector_module_data( array $data ): array {
+	$data['deployments'] = Metadata\Deployments::describe( Metadata\Deployments::configured() );
+	return $data;
+}
+add_filter( 'script_module_data_azure-ai-foundry/connectors', __NAMESPACE__ . '\\connector_module_data' );
+
+/**
  * Enqueue on the Connectors page only (hook both page variants).
  */
 function enqueue_connector_module(): void {

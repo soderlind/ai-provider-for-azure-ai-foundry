@@ -11,9 +11,10 @@ Connect WordPress 7.0+ to [Azure AI Foundry](https://learn.microsoft.com/en-us/r
 
 - **AI Client integration** — registers as a WordPress 7.0 AI provider, usable via `wp_ai_client_prompt()` and Settings → Connectors.
 - **OpenAI-compatible** — uses the Azure AI Foundry `/chat/completions` endpoint which follows the OpenAI chat format.
-- **Capability detection** — auto-detects deployed models and capabilities (text generation, chat history, image generation, embeddings, text-to-speech) by probing the Azure endpoint.
+- **Capability detection** — auto-detects deployed models and capabilities (text generation, chat history, image generation, embeddings, text-to-speech) from Azure's list of deployments.
 - **Multiple endpoint types** — supports Azure AI Services (`.services.ai.azure.com`), Azure OpenAI (`.openai.azure.com`), and Cognitive Services (`.cognitiveservices.azure.com`).
-- **Auto-detection** — discovers all deployed models via POST-based probing. No manual model name or API version configuration needed.
+- **Auto-detection** — gets all usable deployments from Azure, and shows which ones it leaves out. No manual model name or API version configuration needed.
+- **Default models** — choose the default text and image model when you have several.
 - **Custom authentication** — sends the `api-key` header required by Azure (instead of `Authorization: Bearer`).
 - **Endpoint validation** — validates Azure endpoint URLs and shows inline errors for invalid URLs.
 - **Environment variable fallback** — every setting can be overridden via environment variables or `wp-config.php` constants.
@@ -50,7 +51,7 @@ Then:
 4. Go to **Settings → Connectors** and configure the Azure AI Foundry connector:
    - **API Key** — your Azure AI Foundry API key.
    - **Endpoint URL** — e.g. `https://my-resource.services.ai.azure.com/api/projects/PROJECT-NAME`.
-5. Click **Connect & Detect** — the plugin probes your endpoint, discovers deployed models, and saves the configuration automatically.
+5. Click **Connect & Detect** — the plugin gets your deployments from Azure and saves the configuration automatically.
 
 
 
@@ -65,7 +66,7 @@ Settings can also be provided via environment variables or constants in `wp-conf
 | Model Names  | `AZURE_AI_FOUNDRY_MODEL`          | `AZURE_AI_FOUNDRY_MODEL`          |
 | Capabilities | `AZURE_AI_FOUNDRY_CAPABILITIES`   | `AZURE_AI_FOUNDRY_CAPABILITIES`   |
 
-Model names and capabilities are normally auto-detected. Use these overrides only when you need to pin specific values. Model names accept comma-separated deployment names, e.g. `gpt-4.1,gpt-image-1`. Capabilities accept a comma-separated string, e.g. `text_generation,chat_history,image_generation`.
+Model names and capabilities are normally auto-detected. Use these overrides only when you need to pin specific values. Model names accept comma-separated deployment names, e.g. `gpt-6.1-terra,gpt-image-2.6-flare`. The first of each type is the default. If a deployment has another name than its model, write `name=model`, e.g. `pictures=gpt-image-2.6-flare`. Capabilities accept a comma-separated string, e.g. `text_generation,chat_history,image_generation`.
 
 ## Usage
 
