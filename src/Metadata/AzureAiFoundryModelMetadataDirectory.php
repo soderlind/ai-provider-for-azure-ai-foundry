@@ -17,6 +17,7 @@ use WordPress\AiClient\Providers\Models\DTO\ModelMetadata;
 use WordPress\AiClient\Providers\Models\DTO\SupportedOption;
 use WordPress\AiClient\Providers\Models\Enums\CapabilityEnum;
 use WordPress\AiClient\Providers\Models\Enums\OptionEnum;
+use WordPress\AiClient\Files\Enums\MediaOrientationEnum;
 use WordPress\AiClient\Messages\Enums\ModalityEnum;
 use WordPress\AiClient\Common\Exception\InvalidArgumentException;
 use AzureAiFoundry\Settings\SettingsManager;
@@ -310,7 +311,10 @@ class AzureAiFoundryModelMetadataDirectory implements ModelMetadataDirectoryInte
 				$image_id,
 				$image_label . ( $has_text ? ' (Image)' : '' ),
 				$image_caps,
-				$this->buildSupportedOptionsForCapabilities( $image_caps )
+				array_merge(
+					$this->buildSupportedOptionsForCapabilities( $image_caps ),
+					self::imageShapeOptions( $image_id )
+				)
 			);
 		}
 
@@ -438,5 +442,31 @@ class AzureAiFoundryModelMetadataDirectory implements ModelMetadataDirectoryInte
 		}
 
 		return $options;
+	}
+
+	/**
+	 * Image shapes a deployment supports, judged by its name.
+	 *
+	 * A deployment with another name gets no shape options, because the wrong
+	 * size makes Azure reject the whole request.
+	 *
+	 * @param string $deployment Deployment name, e.g. "gpt-image-1" or "dall-e-3-3.0".
+	 * @return list<SupportedOption>
+	 */
+	private static function imageShapeOptions( string $deployment ): array {
+		$deployment = strtolower( $deployment );
+		$all        = [ MediaOrientationEnum::square(), MediaOrientationEnum::landscape(), MediaOrientationEnum::portrait() ];
+
+		[ $orientations, $ratios ] = match ( true ) {
+			str_starts_with( $deployment, 'gpt-image' ) => [ $all, [ '1:1', '3:2', '2:3' ] ],
+			str_starts_with( $deployment, 'dall-e-3' )  => [ $all, [ '1:1', '7:4', '4:7' ] ],
+			str_starts_with( $deployment, 'dall-e-2' )  => [ [ MediaOrientationEnum::square() ], [ '1:1' ] ],
+			default                                     => [ [], [] ],
+		};
+
+		return $orientations ? [
+			new SupportedOption( OptionEnum::outputMediaOrientation(), $orientations ),
+			new SupportedOption( OptionEnum::outputMediaAspectRatio(), $ratios ),
+		] : [];
 	}
 }

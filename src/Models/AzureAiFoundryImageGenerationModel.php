@@ -16,6 +16,7 @@
 
 namespace AzureAiFoundry\Models;
 
+use WordPress\AiClient\Files\Enums\MediaOrientationEnum;
 use WordPress\AiClient\Providers\OpenAiCompatibleImplementation\AbstractOpenAiCompatibleImageGenerationModel;
 use WordPress\AiClient\Providers\Http\DTO\Request;
 use WordPress\AiClient\Providers\Http\Enums\HttpMethodEnum;
@@ -51,6 +52,27 @@ class AzureAiFoundryImageGenerationModel extends AbstractOpenAiCompatibleImageGe
 		unset( $params['model'], $params['response_format'] );
 
 		return $params;
+	}
+
+	/**
+	 * Image size for an orientation or aspect ratio.
+	 *
+	 * The parent maps orientations to the gpt-image sizes. DALL-E 3 only
+	 * accepts wider and taller ones.
+	 *
+	 * @param MediaOrientationEnum|null $orientation The orientation.
+	 * @param string|null               $aspectRatio The aspect ratio, which wins over the orientation.
+	 * @return string The size, e.g. "1536x1024".
+	 */
+	protected function prepareSizeParam( ?MediaOrientationEnum $orientation, ?string $aspectRatio ): string {
+		if ( null === $aspectRatio && null !== $orientation && str_starts_with( strtolower( $this->getDeploymentId() ), 'dall-e-3' ) ) {
+			$aspectRatio = match ( true ) {
+				$orientation->isLandscape() => '7:4',
+				$orientation->isPortrait()  => '4:7',
+				default                     => '1:1',
+			};
+		}
+		return parent::prepareSizeParam( $orientation, $aspectRatio );
 	}
 
 	/**
