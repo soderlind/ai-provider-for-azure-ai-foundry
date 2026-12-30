@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Images can be made in landscape, portrait or square, or with an aspect ratio. Before, a prompt with `as_output_media_orientation()` or `as_output_media_aspect_ratio()` failed with "No models found". Works for deployments whose name starts with `gpt-image` or `dall-e-3`; `dall-e-2` supports only square.
+- Prompts with a JSON schema (`as_json_response( $schema )`) work. Before, Azure rejected them with "Missing required parameter: response_format.json_schema.name".
+- **Connect & Detect** leaves out image and speech models that Azure has retired. Before, a retired model was listed, and could be used instead of a newer one.
 
 ## [1.2.6] - 2026-11-23
 
